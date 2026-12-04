@@ -10,7 +10,7 @@ const DEFAULTS = {
   cards: [
     { eyebrow: "Bairro", title: "Morar no Tamboré", lead: "Bairro, condomínios e perfil de quem mora.", to: "/guia/tambore-barueri" },
     { eyebrow: "Clubes", title: "Estrutura esportiva e social", lead: "Golfe, equitação, tênis e clubes familiares.", to: "/blog/tambore-clubes" },
-    { eyebrow: "Mercado", title: "Valorização e liquidez", lead: "Por que o Tamboré tem o m² mais disputado.", to: "/blog/tambore-mercado" },
+    { eyebrow: "Mercado", title: "Preço do m² em cada Tamboré", lead: "Do Tamboré 1 ao 11: casas, terrenos e faixas de preço.", to: "/blog/tambore-mercado" },
   ],
 };
 
