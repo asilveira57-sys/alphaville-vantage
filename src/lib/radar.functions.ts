@@ -23,7 +23,7 @@ const submitSchema = z.object({
   source: z.string().trim().max(80).optional().or(z.literal("")),
   referrer: z.string().trim().max(500).optional().or(z.literal("")),
   landing_page: z.string().trim().max(500).optional().or(z.literal("")),
-  conversion_context: z.enum(["captacao_venda", "captacao_locacao"]).optional(),
+  conversion_context: z.enum(["captacao_venda", "captacao_locacao", "servico_administracao", "servico_financiamento", "servico_documentacao"]).optional(),
 });
 
 const digits = (v?: string | null) => (v ? v.replace(/\D/g, "") : "");

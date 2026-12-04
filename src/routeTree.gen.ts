@@ -52,6 +52,9 @@ import { Route as RestaurantesRouteImport } from './routes/restaurantes'
 import { Route as RuasRouteImport } from './routes/ruas'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SimuladorDeFinanciamentoRouteImport } from './routes/simulador-de-financiamento'
+import { Route as AdministracaoDeImoveisRouteImport } from './routes/administracao-de-imoveis'
+import { Route as FinanciamentoImobiliarioRouteImport } from './routes/financiamento-imobiliario'
+import { Route as DocumentacaoImobiliariaRouteImport } from './routes/documentacao-imobiliaria'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
 import { Route as TransparenciaRouteImport } from './routes/transparencia'
@@ -372,6 +375,24 @@ const SimuladorDeFinanciamentoRoute =
   SimuladorDeFinanciamentoRouteImport.update({
     id: '/simulador-de-financiamento',
     path: '/simulador-de-financiamento',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdministracaoDeImoveisRoute =
+  AdministracaoDeImoveisRouteImport.update({
+    id: '/administracao-de-imoveis',
+    path: '/administracao-de-imoveis',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FinanciamentoImobiliarioRoute =
+  FinanciamentoImobiliarioRouteImport.update({
+    id: '/financiamento-imobiliario',
+    path: '/financiamento-imobiliario',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DocumentacaoImobiliariaRoute =
+  DocumentacaoImobiliariaRouteImport.update({
+    id: '/documentacao-imobiliaria',
+    path: '/documentacao-imobiliaria',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -998,6 +1019,9 @@ export interface FileRoutesByFullPath {
   '/ruas': typeof RuasRouteWithChildren
   '/servicos': typeof ServicosRoute
   '/simulador-de-financiamento': typeof SimuladorDeFinanciamentoRoute
+  '/administracao-de-imoveis': typeof AdministracaoDeImoveisRoute
+  '/financiamento-imobiliario': typeof FinanciamentoImobiliarioRoute
+  '/documentacao-imobiliaria': typeof DocumentacaoImobiliariaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/transparencia': typeof TransparenciaRoute
@@ -1140,6 +1164,9 @@ export interface FileRoutesByTo {
   '/restaurantes': typeof RestaurantesRoute
   '/servicos': typeof ServicosRoute
   '/simulador-de-financiamento': typeof SimuladorDeFinanciamentoRoute
+  '/administracao-de-imoveis': typeof AdministracaoDeImoveisRoute
+  '/financiamento-imobiliario': typeof FinanciamentoImobiliarioRoute
+  '/documentacao-imobiliaria': typeof DocumentacaoImobiliariaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/transparencia': typeof TransparenciaRoute
@@ -1287,6 +1314,9 @@ export interface FileRoutesById {
   '/ruas': typeof RuasRouteWithChildren
   '/servicos': typeof ServicosRoute
   '/simulador-de-financiamento': typeof SimuladorDeFinanciamentoRoute
+  '/administracao-de-imoveis': typeof AdministracaoDeImoveisRoute
+  '/financiamento-imobiliario': typeof FinanciamentoImobiliarioRoute
+  '/documentacao-imobiliaria': typeof DocumentacaoImobiliariaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
   '/transparencia': typeof TransparenciaRoute
@@ -1439,6 +1469,9 @@ export interface FileRouteTypes {
     | '/ruas'
     | '/servicos'
     | '/simulador-de-financiamento'
+    | '/administracao-de-imoveis'
+    | '/financiamento-imobiliario'
+    | '/documentacao-imobiliaria'
     | '/sitemap.xml'
     | '/termos-de-uso'
     | '/transparencia'
@@ -1581,6 +1614,9 @@ export interface FileRouteTypes {
     | '/restaurantes'
     | '/servicos'
     | '/simulador-de-financiamento'
+    | '/administracao-de-imoveis'
+    | '/financiamento-imobiliario'
+    | '/documentacao-imobiliaria'
     | '/sitemap.xml'
     | '/termos-de-uso'
     | '/transparencia'
@@ -1727,6 +1763,9 @@ export interface FileRouteTypes {
     | '/ruas'
     | '/servicos'
     | '/simulador-de-financiamento'
+    | '/administracao-de-imoveis'
+    | '/financiamento-imobiliario'
+    | '/documentacao-imobiliaria'
     | '/sitemap.xml'
     | '/termos-de-uso'
     | '/transparencia'
@@ -1879,6 +1918,9 @@ export interface RootRouteChildren {
   RuasRoute: typeof RuasRouteWithChildren
   ServicosRoute: typeof ServicosRoute
   SimuladorDeFinanciamentoRoute: typeof SimuladorDeFinanciamentoRoute
+  AdministracaoDeImoveisRoute: typeof AdministracaoDeImoveisRoute
+  FinanciamentoImobiliarioRoute: typeof FinanciamentoImobiliarioRoute
+  DocumentacaoImobiliariaRoute: typeof DocumentacaoImobiliariaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermosDeUsoRoute: typeof TermosDeUsoRoute
   TransparenciaRoute: typeof TransparenciaRoute
@@ -2216,6 +2258,27 @@ declare module '@tanstack/react-router' {
       path: '/simulador-de-financiamento'
       fullPath: '/simulador-de-financiamento'
       preLoaderRoute: typeof SimuladorDeFinanciamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/administracao-de-imoveis': {
+      id: '/administracao-de-imoveis'
+      path: '/administracao-de-imoveis'
+      fullPath: '/administracao-de-imoveis'
+      preLoaderRoute: typeof AdministracaoDeImoveisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financiamento-imobiliario': {
+      id: '/financiamento-imobiliario'
+      path: '/financiamento-imobiliario'
+      fullPath: '/financiamento-imobiliario'
+      preLoaderRoute: typeof FinanciamentoImobiliarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentacao-imobiliaria': {
+      id: '/documentacao-imobiliaria'
+      path: '/documentacao-imobiliaria'
+      fullPath: '/documentacao-imobiliaria'
+      preLoaderRoute: typeof DocumentacaoImobiliariaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -3292,6 +3355,9 @@ const rootRouteChildren: RootRouteChildren = {
   RuasRoute: RuasRouteWithChildren,
   ServicosRoute: ServicosRoute,
   SimuladorDeFinanciamentoRoute: SimuladorDeFinanciamentoRoute,
+  AdministracaoDeImoveisRoute: AdministracaoDeImoveisRoute,
+  FinanciamentoImobiliarioRoute: FinanciamentoImobiliarioRoute,
+  DocumentacaoImobiliariaRoute: DocumentacaoImobiliariaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermosDeUsoRoute: TermosDeUsoRoute,
   TransparenciaRoute: TransparenciaRoute,

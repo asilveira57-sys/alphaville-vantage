@@ -124,6 +124,12 @@ export function buildNextStep(interest: string, answers: RadarAnswers, priority:
       return "Agendar visita para captação e definir estratégia de locação.";
     case "idle_property":
       return "Solicitar avaliação do imóvel e apresentar cenários de venda, locação ou reposicionamento.";
+    case "property_management":
+      return "Retornar pelo WhatsApp, entender o contrato vigente e enviar proposta de administração.";
+    case "financing_service":
+      return "Encaminhar à correspondente bancária parceira para pré-análise de crédito.";
+    case "documentation_service":
+      return "Enviar a lista de documentos e acionar o despachante parceiro.";
     default:
       return priority === "high" ? "Contato consultivo imediato para direcionar a decisão." : "Enviar conteúdo de orientação e agendar conversa diagnóstica.";
   }

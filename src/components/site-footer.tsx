@@ -72,6 +72,7 @@ export function SiteFooter() {
             <li><Link to="/historia" className="hover:text-brand-yellow">Nossa história</Link></li>
             <li><Link to="/como-trabalhamos" className="hover:text-brand-yellow">Como trabalhamos</Link></li>
             <li><Link to="/servicos" className="hover:text-brand-yellow">Serviços</Link></li>
+            <li><Link to="/administracao-de-imoveis" className="hover:text-brand-yellow">Administração de imóveis</Link></li>
             <li><Link to="/anuncie-seu-imovel" className="hover:text-brand-yellow">Anuncie seu imóvel</Link></li>
             <li><Link to="/simulador-de-financiamento" className="hover:text-brand-yellow">Simulador de financiamento</Link></li>
             <li><Link to="/areas-de-atuacao" className="hover:text-brand-yellow">Áreas de atuação</Link></li>

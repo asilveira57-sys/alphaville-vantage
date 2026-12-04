@@ -201,6 +201,13 @@ export function visibleQuestions(interest: string, answers: RadarAnswers): Radar
   return getJourney(interest).filter((q) => !q.showIf || q.showIf(answers));
 }
 
+// Objetivos das páginas de serviço (não aparecem no questionário do Radar).
+const SERVICE_INTEREST_LABELS: Record<string, string> = {
+  property_management: "Administração de imóvel",
+  financing_service: "Financiamento imobiliário",
+  documentation_service: "Documentação imobiliária",
+};
+
 export function interestLabel(value: string): string {
-  return RADAR_INTERESTS.find((i) => i.value === value)?.title ?? value;
+  return RADAR_INTERESTS.find((i) => i.value === value)?.title ?? SERVICE_INTEREST_LABELS[value] ?? value;
 }
