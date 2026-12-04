@@ -65,13 +65,13 @@ function DesktopItem({ item, alignRight }: { item: NavItem; alignRight: boolean 
 }
 
 function MobileItem({ item, close }: { item: NavItem; close: () => void }) {
-  const base = "block py-3.5 text-[12px] tracking-[0.2em] uppercase font-medium text-white/85 hover:text-[#F2DA00]";
+  const base = "block py-3.5 text-[12px] tracking-[0.2em] uppercase font-medium hover:text-[#F2DA00]";
   if (!item.columns) {
-    return <NavA link={item} onClick={close} className={item.highlight ? `${base} text-[#F2DA00]` : base} />;
+    return <NavA link={item} onClick={close} className={`${base} ${item.highlight ? "text-[#F2DA00]" : "text-white/85"}`} />;
   }
   return (
     <details className="group">
-      <summary className={`${base} flex items-center justify-between cursor-pointer list-none`}>
+      <summary className={`${base} text-white/85 flex items-center justify-between cursor-pointer list-none`}>
         {item.label}
         <ChevronDown className="h-4 w-4 opacity-60 transition-transform group-open:rotate-180" />
       </summary>

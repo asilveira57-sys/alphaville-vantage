@@ -7,13 +7,13 @@ import { submitRadarLead } from "@/lib/radar.functions";
 import { readTracking, maskPhone, trackRadar } from "@/components/radar/radar-utils";
 import { OWNER_OFFER, OWNER_PAGES, type OwnerPage } from "@/lib/owner-pages";
 
-const TYPES = ["Casa em condomínio", "Apartamento", "Casa fora de condomínio", "Terreno", "Imóvel comercial"];
+const TYPES = ["Casa em condomínio", "Apartamento", "Terreno em condomínio", "Imóvel comercial"];
 const OCCUPANCY = ["Vazio", "Ocupado pelo proprietário", "Alugado", "Em reforma"];
 const PERIODS = ["Manhã", "Tarde", "Noite", "Qualquer horário"];
 
 const field = "w-full border border-ink/20 bg-background px-3 py-2.5 text-sm focus:outline-none focus:border-ink";
 
-function OwnerForm({ page }: { page: OwnerPage }) {
+export function OwnerForm({ page }: { page: OwnerPage }) {
   const [finalidade, setFinalidade] = useState(page.finalidade);
   const [phone, setPhone] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "ok">("idle");

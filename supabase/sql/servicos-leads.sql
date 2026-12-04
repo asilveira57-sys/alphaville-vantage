@@ -1,3 +1,4 @@
+-- Aplicado direto no banco em 04/12/2026 (fora das migrações do Drizzle). Referência apenas.
 -- Páginas de serviço (/administracao-de-imoveis, /financiamento-imobiliario, /documentacao-imobiliaria):
 -- os formulários gravam em real_estate_radar_leads com conversion_context servico_*; aqui o CRM ganha a origem certa.
 CREATE OR REPLACE FUNCTION public.leads_from_radar()

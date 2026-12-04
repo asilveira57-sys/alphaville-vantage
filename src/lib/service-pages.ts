@@ -1,6 +1,6 @@
 // Conteúdo das páginas de serviço (/administracao-de-imoveis, /financiamento-imobiliario, /documentacao-imobiliaria).
 // Os formulários reutilizam submitRadarLead com conversion_context servico_*; o trigger leads_from_radar
-// mapeia para a origem do CRM (SQL: supabase/sql/servicos-leads.sql, rodar no editor SQL do Cloud).
+// mapeia para a origem do CRM (SQL: supabase/sql/servicos-leads.sql, já aplicado no banco em 04/12/2026).
 
 export type ServiceFaq = { q: string; a: string };
 export type ServiceKind = "administracao" | "financiamento" | "documentacao";
