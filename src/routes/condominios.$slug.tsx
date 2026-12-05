@@ -14,6 +14,8 @@ import { ResolvedCta } from "@/components/resolved-cta";
 import { getCondoDetails, type CondoDetailsDTO } from "@/lib/condo-details.functions";
 import { CondoFacts, CondoAmenities, CondoGallery, CondoMap, CondoNearbyTable, CondoFaqBlock, CondoToc, mapQuery, buildCondoFaq } from "@/components/condominios/condo-details";
 import { resized } from "@/lib/img-resize";
+import { YouTubeVideo } from "@/components/youtube-video";
+import { videoObjectScript } from "@/lib/youtube";
 
 import { getEditorialBySlug, listRelated } from "@/lib/editorial.functions";
 import { listCondoProperties } from "@/lib/condo-properties.functions";
@@ -89,6 +91,7 @@ export const Route = createFileRoute("/condominios/$slug")({
       ],
       links: [{ rel: "canonical", href: p.canonical_url || url }],
       scripts: [
+        ...videoObjectScript((p as { video?: unknown }).video, { title: p.title, description: description || null, pageUrl: url }),
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -209,6 +212,8 @@ function CondoPage() {
           </div>
         </section>
       )}
+
+      <YouTubeVideo video={(page as { video?: unknown }).video} fallbackTitle={page.title} className="border-t border-ink/8" />
 
       <section className="px-6 py-16 border-t border-ink/8">
         <div className="max-w-3xl mx-auto">
