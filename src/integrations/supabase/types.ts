@@ -542,6 +542,8 @@ export type Database = {
           created_at: string
           cta_button_label: string | null
           cta_button_url: string | null
+          imoveis_label: string | null
+          imoveis_url: string | null
           cta_hidden: boolean
           cta_id: string | null
           cta_text: string | null
@@ -607,6 +609,8 @@ export type Database = {
           created_at?: string
           cta_button_label?: string | null
           cta_button_url?: string | null
+          imoveis_label?: string | null
+          imoveis_url?: string | null
           cta_hidden?: boolean
           cta_id?: string | null
           cta_text?: string | null
@@ -672,6 +676,8 @@ export type Database = {
           created_at?: string
           cta_button_label?: string | null
           cta_button_url?: string | null
+          imoveis_label?: string | null
+          imoveis_url?: string | null
           cta_hidden?: boolean
           cta_id?: string | null
           cta_text?: string | null

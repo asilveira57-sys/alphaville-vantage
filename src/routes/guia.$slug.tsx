@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { getRedirectFor } from "@/lib/seo.functions";
 import { useSuspenseQuery, useQuery, queryOptions } from "@tanstack/react-query";
 import { ResolvedCta } from "@/components/resolved-cta";
+import { pageImoveisUrl } from "@/lib/imoveis-link";
 import { ctaPillarGroup } from "@/lib/cta.functions";
 import { SiteLayout } from "@/components/site-layout";
 import { InstitutionalBlock } from "@/components/section-page";
@@ -246,6 +247,8 @@ function GuiaPage() {
         vars={{ titulo: page.title, bairro: area?.label ?? (page as { bairro?: string | null }).bairro ?? "" }}
         ctaId={(page as { cta_id?: string | null }).cta_id ?? null}
         hidden={(page as { cta_hidden?: boolean | null }).cta_hidden ?? false}
+        imoveisUrl={pageImoveisUrl(page as Record<string, unknown>)}
+        imoveisLabel={(page as { imoveis_label?: string | null }).imoveis_label ?? null}
         legacy={{
           title: (page as { cta_title?: string | null }).cta_title,
           text: (page as { cta_text?: string | null }).cta_text,

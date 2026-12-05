@@ -101,6 +101,8 @@ type FormState = {
   cta_text: string;
   cta_button_label: string;
   cta_button_url: string;
+  imoveis_url: string;
+  imoveis_label: string;
   // Classificações
   cidade: string;
   regiao: string;
@@ -152,6 +154,7 @@ const EMPTY: FormState = {
   development_details: EMPTY_DEVELOPMENT_DETAILS,
   help_title: "", help_text: "", help_button_label: "", help_button_url: "",
   cta_title: "", cta_text: "", cta_button_label: "", cta_button_url: "",
+  imoveis_url: "", imoveis_label: "",
   cidade: "", regiao: "", bairro: "", condominio: "",
   categoria_editorial: "", perfil_publico: "", intencao_imobiliaria: "",
   tipos_imovel_relacionados: [], tags_contextuais: [],
@@ -241,6 +244,8 @@ function toFormState(p: any): FormState {
     cta_text: p.cta_text ?? "",
     cta_button_label: p.cta_button_label ?? "",
     cta_button_url: p.cta_button_url ?? "",
+    imoveis_url: p.imoveis_url ?? "",
+    imoveis_label: p.imoveis_label ?? "",
     cidade: p.cidade ?? "",
     regiao: p.regiao ?? "",
     bairro: p.bairro ?? "",
@@ -406,6 +411,8 @@ function CmsEditorPage() {
           cta_text: form.cta_text || null,
           cta_button_label: form.cta_button_label || null,
           cta_button_url: form.cta_button_url || null,
+          imoveis_url: form.imoveis_url || null,
+          imoveis_label: form.imoveis_label || null,
           cidade: form.cidade || null,
           regiao: form.regiao || null,
           bairro: form.bairro || null,
@@ -492,6 +499,8 @@ function CmsEditorPage() {
         cta_text: f.cta_text || null,
         cta_button_label: f.cta_button_label || null,
         cta_button_url: f.cta_button_url || null,
+        imoveis_url: f.imoveis_url || null,
+        imoveis_label: f.imoveis_label || null,
         cidade: f.cidade || null,
         regiao: f.regiao || null,
         bairro: f.bairro || null,
@@ -811,6 +820,15 @@ function CmsEditorPage() {
                 <Field label="cta_text"><textarea value={form.cta_text} onChange={(e) => set("cta_text", e.target.value)} rows={3} className={inputCls} /></Field>
                 <Field label="cta_button_url"><input value={form.cta_button_url} onChange={(e) => set("cta_button_url", e.target.value)} className={`${inputCls} font-mono`} placeholder="/imoveis?..." /></Field>
               </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Field label="Link de imóveis do tema">
+                  <input value={form.imoveis_url} onChange={(e) => set("imoveis_url", e.target.value)} className={`${inputCls} font-mono`} placeholder="/imoveis-alphaville/... ou /imoveis?condo=residencial-1" />
+                </Field>
+                <Field label="Texto do botão de imóveis">
+                  <input value={form.imoveis_label} onChange={(e) => set("imoveis_label", e.target.value)} className={inputCls} placeholder="Ver casas no Residencial 1" />
+                </Field>
+              </div>
+              <p className="text-xs text-muted-foreground">O botão "Ver imóveis" do CTA (e o do bloco de ajuda) passa a levar para este link filtrado, em vez da lista inteira. Vazio: guia de bairro usa os bairros do guia; post usa a lista geral.</p>
               <CtaSelector
                 contentType={form.content_type}
                 ctaId={form.cta_id}

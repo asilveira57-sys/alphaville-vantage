@@ -246,6 +246,8 @@ const upsertSchema = z.object({
   cta_text: z.string().optional().nullable(),
   cta_button_label: z.string().optional().nullable(),
   cta_button_url: z.string().optional().nullable(),
+  imoveis_url: z.string().max(500).optional().nullable(),
+  imoveis_label: z.string().max(120).optional().nullable(),
   // Classificações internas
   cidade: z.string().optional().nullable(),
   regiao: z.string().optional().nullable(),

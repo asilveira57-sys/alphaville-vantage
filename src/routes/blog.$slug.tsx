@@ -6,6 +6,7 @@ import { InstitutionalBlock } from "@/components/section-page";
 import { ListingSelections } from "@/components/listing-pages/listing-selections";
 import { PostHelpBlock } from "@/components/post-help-block";
 import { ResolvedCta } from "@/components/resolved-cta";
+import { isGenericImoveisUrl, pageImoveisUrl } from "@/lib/imoveis-link";
 import { ctaPillarGroup } from "@/lib/cta.functions";
 import { resolveImage } from "@/lib/image-fallbacks";
 import { BrandPlaceholder } from "@/components/brand-placeholder";
@@ -131,6 +132,8 @@ function PostPage() {
       }
     : null;
 
+  const imoveisUrl = pageImoveisUrl(post);
+  const imoveisLabel: string | null = post.imoveis_label ?? null;
   const helpContext = [post.categoria_editorial, post.cidade, post.bairro].filter(Boolean).join(" · ");
 
   return (
@@ -187,8 +190,8 @@ function PostPage() {
           <PostHelpBlock
             title={post.help_title}
             text={post.help_text}
-            buttonLabel={post.help_button_label}
-            buttonUrl={post.help_button_url}
+            buttonLabel={imoveisUrl && isGenericImoveisUrl(post.help_button_url) ? imoveisLabel || post.help_button_label : post.help_button_label}
+            buttonUrl={imoveisUrl && isGenericImoveisUrl(post.help_button_url) ? imoveisUrl : post.help_button_url}
             context={helpContext || null}
           />
 
@@ -239,6 +242,8 @@ function PostPage() {
           vars={{ titulo: post.title, bairro: post.bairro ?? "", cidade: post.cidade ?? "" }}
           ctaId={post.cta_id}
           hidden={post.cta_hidden}
+          imoveisUrl={imoveisUrl}
+          imoveisLabel={imoveisLabel}
           legacy={{
             title: post.cta_title,
             text: post.cta_text,
